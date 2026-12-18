@@ -5,6 +5,8 @@
 
 **CF-ViCode** is a 100% open-source starter kit designed for **AI Agents** (Claude Code, Gemini CLI, Cursor, Windsurf, OpenAI Codex...) to build full-stack web applications with **\$0 lifetime infrastructure cost** on Cloudflare, 95–100 Google PageSpeed SEO optimization, edge-grade security, and built-in Vietnam legal compliance.
 
+<img width="2879" height="1408" alt="banner" src="https://github.com/user-attachments/assets/e52719eb-a2c8-4ee6-b8a5-1f22df53b8d7" />
+
 ---
 
 ## ✨ Why CF-ViCode?
