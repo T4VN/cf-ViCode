@@ -62,8 +62,8 @@ cf-vicode/
 Mở Terminal tại thư mục bạn muốn lưu dự án và chạy:
 
 ```bash
-git clone https://github.com my-website
-cd my-website
+git clone https://github.com/T4VN/cf-ViCode
+cd cf-ViCode
 npm install
 ```
 
@@ -71,7 +71,7 @@ npm install
 
 ## 🤖 Bước 3: Ra lệnh (Prompt) cho AI Agent xây web
 
-Mở thư mục `my-website` bằng công cụ AI yêu thích của bạn (**Claude Code**, **Gemini CLI**, **Cursor**, **Windsurf**, **VS Code Copilot**...) và nhập yêu cầu bằng tiếng Việt tự nhiên.
+Mở thư mục `cf-ViCode` bằng công cụ AI yêu thích của bạn (**Claude Code**, **Gemini CLI**, **Cursor**, **Windsurf**, **VS Code Copilot**...) và nhập yêu cầu bằng tiếng Việt tự nhiên.
 
 ### 💡 Một số mẫu Prompt gợi ý:
 

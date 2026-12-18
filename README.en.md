@@ -57,8 +57,8 @@ cf-vicode/
 ## 💻 Step 2: Clone CF-ViCode
 
 ```bash
-git clone https://github.com my-website
-cd my-website
+git clone https://github.com/T4VN/cf-ViCode
+cd cf-ViCode
 npm install
 ```
 
@@ -66,7 +66,7 @@ npm install
 
 ## 🤖 Step 3: Prompt Your AI Agent
 
-Open the `my-website` folder in your favorite AI coding tool (**Claude Code**, **Gemini CLI**, **Cursor**, **Windsurf**, **VS Code Copilot**) and describe your website naturally.
+Open the `cf-ViCode` folder in your favorite AI coding tool (**Claude Code**, **Gemini CLI**, **Cursor**, **Windsurf**, **VS Code Copilot**) and describe your website naturally.
 
 ### 💡 Example Prompts:
 
