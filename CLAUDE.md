@@ -1,0 +1,1 @@
+Please read and strictly follow all rules, architecture standards, security policies, interactive preview/deploy workflows, and Vietnam legal compliance guidelines defined in @AGENTS.md before planning or writing any code.

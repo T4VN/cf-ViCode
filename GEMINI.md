@@ -1,0 +1,1 @@
+Read and strictly follow all instructions, Cloudflare Free Tier architecture rules, security requirements, interactive preview/deploy workflows, and Vietnam legal compliance rules in `AGENTS.md` before executing any task.
