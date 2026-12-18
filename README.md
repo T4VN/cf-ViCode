@@ -5,6 +5,8 @@
 
 **CF-ViCode** là bộ khởi tạo mã nguồn mở (100% Open Source) giúp bất kỳ ai cũng có thể dùng **AI Agent** (Claude Code, Gemini CLI, Cursor, Windsurf, OpenAI Codex...) để tự tạo một website hoàn chỉnh, **miễn phí hạ tầng trọn đời** trên Cloudflare, đạt chuẩn **SEO & Google PageSpeed 95–100 điểm**, bảo mật đa lớp và tuân thủ pháp lý Việt Nam.
 
+<img width="2879" height="1408" alt="banner" src="https://github.com/user-attachments/assets/4e4c052d-5b33-440f-9117-18e13e4a05c5" />
+
 ---
 
 ## ✨ Tại sao nên dùng CF-ViCode?
