@@ -94,7 +94,7 @@ Khi khởi tạo hoặc chỉnh sửa dự án, AI Agent phải tự động ph�
 Khi người dùng yêu cầu tạo hoặc chỉnh sửa ứng dụng từ repo này, AI Agent phải thực hiện tuần tự 4 bước sau:
 
 1. **Khởi tạo cấu trúc thư mục chuẩn (Tất cả mã nguồn nằm gọn trong `src/`):**
-   - Thư mục gốc chỉ giữ các file hướng dẫn AI (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`), `README.md`, `LICENSE`, `.gitignore`, `package.json`, `.dev.vars.example` và file cấu hình gốc `cloudflare.config.ts` (trỏ `main` và `migrations_dir` vào bên trong `src/`).
+   - Thư mục gốc chỉ giữ các file hướng dẫn AI (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`), `README.md`, `LICENSE`, `.gitignore`, `package.json`, `.dev.vars.example` và file cấu hình gốc `cloudflare.config.ts` (khai báo `worker.entrypoint: "./src/index.ts"`, `worker.assets`, cùng `bindings` cho D1/KV/R2; với D1 migration dùng `cf d1 migrations apply <database> --local --dir ./src/migrations` ở local và `--dir ./src/migrations` cho production).
    - Toàn bộ mã nguồn và tài nguyên dự án đặt bên trong thư mục `src/`:
      - `src/config/` (Cấu hình ứng dụng, hằng số bảo mật, kết nối bindings)
      - `src/migrations/` (Các file `.sql` khởi tạo và cập nhật bảng D1)
@@ -107,7 +107,7 @@ Khi người dùng yêu cầu tạo hoặc chỉnh sửa ứng dụng từ repo 
 
 3. **Tự động chạy bản xem trước (Local Preview):**
    - Sau khi viết code xong, AI Agent chủ động kiểm tra lỗi cú pháp/type và khởi chạy môi trường thử nghiệm local (`cf dev`) ở chế độ nền (background).
-   - Cung cấp chính xác đường dẫn xem trước (ví dụ: `http://localhost:8880`) để người dùng mở trình duyệt kiểm tra trực tiếp giao diện và tính năng.
+   - Cung cấp chính xác đường dẫn xem trước mà `cf dev` in ra (ví dụ: `http://localhost:5173`) để người dùng mở trình duyệt kiểm tra trực tiếp giao diện và tính năng.
 
 4. **Chủ động hỏi xác nhận Deploy & Gắn tên miền (Interactive Hand-off):**
    - Không tự ý đẩy code lên môi trường thật (Production) khi chưa có sự đồng ý của người dùng.

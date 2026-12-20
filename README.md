@@ -37,12 +37,15 @@ cf-vicode/
 ├── README.en.md           # Documentation (English)
 └── src/
     ├── index.ts           # Entry point của Cloudflare Worker (Backend API + Frontend)
-    ├── config/            # Định nghĩa Env bindings và hằng số hệ thống
-    ├── api/               # Các route API backend (/api/*)
-    ├── migrations/        # Các file .sql quản lý cơ sở dữ liệu Cloudflare D1
-    ├── public/            # Giao diện Frontend & tài nguyên tĩnh
-    └── utils/             # Tiện ích bảo mật Web Crypto API, JWT, Turnstile
+    ├── config/            # Định nghĩa Env bindings, site.ts và từ điển song ngữ i18n.ts
+    ├── api/               # Các route API backend (/api/*, /api/me/personal-data, /api/admin/*)
+    ├── migrations/        # Các file .sql quản lý cơ sở dữ liệu Cloudflare D1 (0001_init.sql)
+    ├── public/            # Giao diện Frontend, favicon.svg (64x64), logo.svg, _headers
+    └── utils/             # Bảo mật (crypto, jwt, turnstile, storage, realtime), seo.ts, compliance.ts
 ```
+
+Các route mặc định tích hợp sẵn: `/privacy`, `/terms`, `/robots.txt`, `/sitemap.xml`, `/api/health`.
+Kiểm tra nhanh trước khi chạy hoặc deploy: `npm run typecheck`, `npm test`, `npm run build`.
 
 ---
 
@@ -90,7 +93,7 @@ Mở thư mục `cf-ViCode` bằng công cụ AI yêu thích của bạn (**Clau
 
 ## 👀 Bước 4: Xem trước Local & Đưa website lên Internet
 
-1. Sau khi AI Agent viết code xong, AI sẽ tự động khởi chạy máy chủ thử nghiệm và gửi cho bạn đường dẫn xem trước (ví dụ: **`http://localhost:8880`**).
+1. Sau khi AI Agent viết code xong, AI sẽ tự động khởi chạy máy chủ thử nghiệm và gửi cho bạn đường dẫn xem trước mà `cf dev` in ra (ví dụ: **`http://localhost:5173`**).
 2. Bạn mở đường dẫn đó trên trình duyệt để kiểm tra. Nếu chưa ưng chỗ nào, chỉ cần nhắn tiếp cho AI sửa lại.
 3. Khi đã hài lòng, hãy trả lời AI: **"Chạy `cf deploy` giúp tôi"** (hoặc yêu cầu AI gắn luôn tên miền `.io.vn` / `.id.vn` của bạn). Website của bạn sẽ chính thức hoạt động trên toàn cầu!
 

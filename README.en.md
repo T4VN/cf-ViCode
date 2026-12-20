@@ -34,12 +34,15 @@ cf-vicode/
 ├── .dev.vars.example      # Local environment variables template
 └── src/
     ├── index.ts           # Cloudflare Worker entry point (Backend API + Frontend)
-    ├── config/            # Environment bindings & app constants
-    ├── api/               # Backend API routes (/api/*)
-    ├── migrations/        # Cloudflare D1 SQL migration files
-    ├── public/            # Frontend static assets & UI
-    └── utils/             # Web Crypto API hashing, JWT & Turnstile helpers
+    ├── config/            # Environment bindings, site.ts, and bilingual i18n.ts dictionary
+    ├── api/               # Backend API routes (/api/*, /api/me/personal-data, /api/admin/*)
+    ├── migrations/        # Cloudflare D1 SQL migration files (0001_init.sql)
+    ├── public/            # Frontend static assets, favicon.svg (64x64), logo.svg, _headers
+    └── utils/             # Security (crypto, jwt, turnstile, storage, realtime), seo.ts, compliance.ts
 ```
+
+Built-in starter routes: `/privacy`, `/terms`, `/robots.txt`, `/sitemap.xml`, `/api/health`.
+Verification scripts: `npm run typecheck`, `npm test`, `npm run build`.
 
 ---
 
@@ -82,7 +85,7 @@ Open the `cf-ViCode` folder in your favorite AI coding tool (**Claude Code**, **
 
 ## 👀 Step 4: Local Preview & One-Command Deploy
 
-1. Once the AI finishes coding, it will automatically start a local preview server and give you a localhost URL (e.g., **`http://localhost:8787`**).
+1. Once the AI finishes coding, it will automatically start a local preview server and give you the localhost URL printed by `cf dev` (e.g., **`http://localhost:5173`**).
 2. Review your website in the browser and ask the AI to tweak anything you want.
 3. When ready, simply tell your AI Agent: **"Run `cf deploy` for me"** (and optionally ask it to bind your custom domain via `cf dns records create`).
 

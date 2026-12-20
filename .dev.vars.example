@@ -1,0 +1,20 @@
+# Local development secrets for `cf dev` (NEVER commit `.dev.vars` to git)
+# Copy this file to `.dev.vars` for local testing:
+#   cp .dev.vars.example .dev.vars
+#
+# In production, encrypt secrets on Cloudflare via:
+#   cf workers secrets update JWT_SECRET
+#   cf workers secrets update PASSWORD_PEPPER
+#   cf workers secrets update TURNSTILE_SITE_KEY
+#   cf workers secrets update TURNSTILE_SECRET_KEY
+#   cf workers secrets update ADMIN_EMAILS
+
+JWT_SECRET=replace-with-a-long-random-hex-secret-for-local-dev-only
+PASSWORD_PEPPER=replace-with-a-random-pepper-string-for-local-dev-only
+
+# Cloudflare Turnstile Test Keys (safe for localhost / dev only; replace before deploy)
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Comma-separated admin emails (used with Cloudflare Zero Trust / RBAC)
+ADMIN_EMAILS=admin@example.com

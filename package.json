@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "cf dev",
     "build": "cf build",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "db:migrate:local": "cf d1 migrations apply cf-vicode-db --local --dir ./src/migrations",
+    "db:migrate:remote": "cf d1 migrations apply cf-vicode-db --dir ./src/migrations"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "latest",
