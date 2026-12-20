@@ -13,10 +13,10 @@
     "db:migrate:remote": "cf d1 migrations apply cf-vicode-db --dir ./src/migrations"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "latest",
-    "@cloudflare/workers-types": "latest",
-    "cf": "latest",
-    "typescript": "latest",
-    "vite": "latest"
+    "@cloudflare/vite-plugin": "^2.2.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "cf": "^1.2.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }
