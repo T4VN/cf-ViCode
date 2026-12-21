@@ -40,6 +40,10 @@ dist/
 build/
 .output/
 
+# Strix Security Scan Outputs (never commit PoC/SARIF logs)
+strix_runs/
+*.sarif
+
 # Logs
 logs
 *.log

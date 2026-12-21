@@ -138,3 +138,17 @@ Mọi trang web được tạo ra từ **CF-ViCode** bắt buộc phải tối �
 - **Tệp điều hướng Bot tự động:** Luôn tạo sẵn route động hoặc file tĩnh cho **`/robots.txt`** (cho phép bot lập chỉ mục các trang công khai và chặn `/api/`, `/admin/`) và **`/sitemap.xml`** tự động cập nhật danh sách URL của trang web.
 - **Hỗ trợ Website Đa ngôn ngữ (nếu người dùng yêu cầu song ngữ Việt – Anh):** Tách chuỗi văn bản ra file từ điển riêng trong `src/config/i18n.ts`, lưu lựa chọn ngôn ngữ qua cookie/URL, cập nhật động thuộc tính `<html lang="...">` và gắn đầy đủ thẻ `<link rel="alternate" hreflang="vi" ...>` / `hreflang="en"` để Google lập chỉ mục chuẩn xác cả 2 phiên bản ngôn ngữ.
 - **Logo, Favicon & Nhận diện Thương hiệu:** Luôn tự tạo tối thiểu 2 tệp vector sắc nét trong `src/public/` là `favicon.svg` (kích thước `64x64`) và `logo.svg` phù hợp với tên dự án của người dùng. Khai báo đầy đủ `<link rel="icon" type="image/svg+xml" href="/favicon.svg">` trong `<head>` để tránh lỗi `404 Not Found` trên trình duyệt và cung cấp ảnh đại diện khi chia sẻ mạng xã hội (`og:image`).
+
+---
+
+## 7. Kiểm thử Bảo mật & Pentest Tự chọn với Strix (`usestrix/strix`, Apache-2.0 — Opt-In)
+Dự án đã tích hợp sẵn bộ 9 kỹ năng bảo mật chuyên sâu từ **Strix** (`Apache-2.0`) tương thích với toàn bộ hệ sinh thái AI Coding Agents:
+- **Antigravity / OpenAI Codex / Cursor / Windsurf / Cline:** `.agents/skills/*`
+- **Claude Code:** `.claude/skills/*`
+- **Gemini CLI:** `.gemini/skills/*`
+- **GitHub Copilot:** `.github/copilot-instructions.md`
+
+### Quy tắc Tiết kiệm Token (Opt-In Only)
+- **KHÔNG** tự ý nạp hoặc chạy các gói skill pentest của Strix trong các yêu cầu lập trình giao diện/tính năng thông thường để tiết kiệm tối đa token cho người dùng.
+- **CHỈ** kích hoạt bộ skill Strix (`.agents/skills/*`) hoặc chạy lệnh `npm run security:strix` / `npm run security:strix:diff` khi người dùng **chủ động yêu cầu** kiểm tra bảo mật, quét lỗ hổng, audit hoặc pentest.
+- Mọi thư mục kết quả `strix_runs/` và tệp `*.sarif` đã được chặn sẵn trong `.gitignore` — tuyệt đối không commit báo cáo khai thác PoC lên git công khai.

@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "db:migrate:local": "cf d1 migrations apply cf-vicode-db --local --dir ./src/migrations",
-    "db:migrate:remote": "cf d1 migrations apply cf-vicode-db --dir ./src/migrations"
+    "db:migrate:remote": "cf d1 migrations apply cf-vicode-db --dir ./src/migrations",
+    "security:strix": "strix -n -t ./ --scan-mode standard --max-budget 10",
+    "security:strix:diff": "strix -n -t ./ --scope-mode diff --diff-base origin/main --max-budget 5"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.0",
